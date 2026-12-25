@@ -1,5 +1,5 @@
 'use strict';
-/* Hauskosten – Kosten für Hauskauf, Renovierung und Garten (PWA, Abgleich über Google Drive).
+/* Baukasse – Kosten für Hauskauf, Renovierung und Garten (PWA, Abgleich über Google Drive).
  * Schwester-App des Haushaltsbuchs: liest dessen Drive-Datei nur, schreibt nie hinein.
  * Rechen- und Abgleichlogik: core.js */
 
@@ -209,7 +209,7 @@ function openDeleteNode(n) {
 // ───────────────────────── Kosten eintragen und zuordnen ─────────────────────────
 async function deleteEntry(e) {
   const hb = e.origin === 'hb';
-  if (!await confirmDlg(hb ? 'Eintrag aus der Haus-App löschen? Im Haushaltsbuch bleibt die Buchung stehen. Unter Einstellungen kannst du sie zurückholen.' : 'Diesen Eintrag löschen?')) return false;
+  if (!await confirmDlg(hb ? 'Eintrag aus der Baukasse löschen? Im Haushaltsbuch bleibt die Buchung stehen. Unter Einstellungen kannst du sie zurückholen.' : 'Diesen Eintrag löschen?')) return false;
   if (hb) upsert('assign', { id: e.id, dismissed: true, parts: [] }); else upsert('entries', { ...byId('entries', e.id), deleted: true });
   render(); toast('Eintrag gelöscht.'); return true;
 }
@@ -326,11 +326,11 @@ function renderSettings(el) {
   $$('[data-back]', el).forEach(b => b.onclick = () => { upsert('assign', { id: b.dataset.back, dismissed: false, parts: [] }); render(); toast('Die Buchung liegt wieder auf der Startseite.'); });
   $('#theme', el).onchange = e => { saveLook({ theme: e.target.value }); applyTheme(); };
   bindLook(el);
-  $('#csv', el).onclick = () => download(`Hauskosten-${today()}.csv`, '\ufeff' + Core.csv(db), 'text/csv;charset=utf-8');
-  $('#jsonout', el).onclick = () => download(`Hauskosten-Sicherung-${today()}.json`, payload(), 'application/json');
+  $('#csv', el).onclick = () => download(`Baukasse-${today()}.csv`, '\ufeff' + Core.csv(db), 'text/csv;charset=utf-8');
+  $('#jsonout', el).onclick = () => download(`Baukasse-Sicherung-${today()}.json`, payload(), 'application/json');
   $('#jsonin', el).onchange = async e => {
     let p; try { p = JSON.parse(await e.target.files[0].text()); } catch { return toast('Das ist keine gültige Sicherung.'); }
-    if (p?.app !== 'hauskosten') return toast('Das ist keine Sicherung der Haus-App.');
+    if (p?.app !== 'hauskosten') return toast('Das ist keine Sicherung der Baukasse.');
     for (const c of COLLS) p[c] = Array.isArray(p[c]) ? p[c] : [];
     db = Core.mergeDb(db, p).db; touch(); applyTheme(); render(); toast('Sicherung geladen.');
   };

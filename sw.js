@@ -1,6 +1,6 @@
 'use strict';
 // Bei jeder Aenderung an den App-Dateien die Versionsnummer erhoehen.
-const CACHE = 'hauskosten-v1';
+const CACHE = 'hauskosten-v2';
 const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'manifest.webmanifest', 'fonts/plusjakartasans-latin.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-64.png'];
 

@@ -1,6 +1,6 @@
 {
-  "name": "Hauskosten",
-  "short_name": "Hauskosten",
+  "name": "Baukasse",
+  "short_name": "Baukasse",
   "description": "Kosten für Hauskauf, Renovierung und Garten, mit Google Drive synchronisiert.",
   "lang": "de",
   "start_url": "./",

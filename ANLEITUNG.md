@@ -1,7 +1,8 @@
-# Hauskosten
+# Baukasse
 
 Schwester-App zum Haushaltsbuch: sammelt alle Kosten für Hauskauf, Renovierung, Smarthome, Garten und Entsorgung.
 Auf GitHub liegt nur der App-Code. Deine Kosten liegen in der Datei `Hauskosten-Daten.json` in deinem Google Drive.
+Die Internetadresse und die Datei im Drive heißen weiterhin „Hauskosten“, damit alles verbunden bleibt.
 
 ## Einmalig einrichten
 
@@ -28,4 +29,4 @@ An der Google-Einrichtung selbst musst du nichts ändern.
 ## Für Änderungen am Code
 
 - `core.js` enthält Rechnen und Abgleich, `app.js` die Oberfläche. Tests: `node --test test/core.test.js`
-- Nach jeder Änderung in `sw.js` die Zahl bei `hauskosten-v1` erhöhen.
+- Nach jeder Änderung in `sw.js` die Zahl bei `hauskosten-v2` erhöhen.
