@@ -1,0 +1,5 @@
+﻿Plus Jakarta Sans
+Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+Lizenz: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+Die Schrift darf frei genutzt, kopiert und eingebettet werden.
+Quelle der Datei: Google Fonts (fonts.googleapis.com), Teilmenge "latin", variable Schnitte 400-800.
